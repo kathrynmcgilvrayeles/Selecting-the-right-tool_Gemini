@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Activity: Gemini Capabilities</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define custom CSS variables for brand colors */
+        :root {
+            --primary: #e72582; /* Pink */
+            --secondary: #abb5bf; /* Grey */
+            --dark-blue: #1f2a52; /* Dark Blue */
+            --accent: #00bec7; /* Cyan */
+            --light-blue-bg: #d2f0f0; /* Light Blue BG */
+            --deep-blue: #2e4d6b; /* Deeper Blue */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-blue-bg);
+            color: var(--dark-blue);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden; /* This is crucial for the internal elements' rounded corners to be masked */
+        }
+
+        .accordion-item {
+            /* Removed border-bottom here, it will be handled by border-top on headers */
+        }
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 1.25rem 1.5rem;
+            background-color: var(--dark-blue);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1.125rem; /* Equivalent to text-lg */
+            text-align: left;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            transition: background-color 0.3s ease;
+            /* Removed all individual border-radius from here */
+        }
+
+        /* Add a top border to all headers except the first one for separation */
+        .accordion-item:not(:first-child) .accordion-header {
+            border-top: 1px solid var(--secondary);
+        }
+
+        .accordion-header:hover {
+            background-color: var(--primary); /* Changed hover color to primary pink */
+        }
+
+        .accordion-header.active {
+            background-color: var(--accent); /* Cyan color */
+        }
+
+        .accordion-header .icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active .icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            background-color: #ffffff;
+            padding: 0 1.5rem;
+            color: var(--dark-blue);
+            line-height: 1.6;
+            border-bottom: 1px solid var(--secondary); /* Add border at the bottom of content */
+        }
+
+        /* Remove border-bottom for the last accordion content to match container */
+        .accordion-item:last-child .accordion-content {
+            border-bottom: none;
+        }
+
+        .accordion-content.open {
+            max-height: 1000px; /* Large enough to accommodate content */
+            padding: 1.5rem;
+        }
+
+        .accordion-content ul {
+            list-style: disc;
+            padding-left: 20px;
+            margin-top: 0.75rem;
+        }
+
+        .accordion-content ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .content-image {
+            float: right;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 150px; /* Fixed width for the image */
+            height: auto; /* Maintain aspect ratio */
+            object-fit: cover;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 0;
+            }
+            .accordion-header {
+                font-size: 1rem;
+                padding: 1rem 1.25rem;
+            }
+            .accordion-content {
+                padding: 1.25rem;
+            }
+            .content-image {
+                float: none;
+                display: block;
+                margin: 1rem auto;
+                width: 100%;
+                max-width: 200px; /* Limit max width on small screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Accordion Item 1 -->
+        <div class="accordion-item">
+            <button class="accordion-header" data-image="Agents & Assistants.png">
+                Agents & Assistants
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <img src="https://raw.githubusercontent.com/kathrynmcgilvrayeles/Choosing-the-right-tool/main/Agents%20%26%20Assistants.png" alt="Agents & Assistants" class="content-image">
+                <ul>
+                    <li><strong>Task-specific agents:</strong> Gemini can act as a tutor, coach, analyst, editor, or even a brainstorming partner.</li>
+                    <li><strong>Conversational agents:</strong> It adapts tone and style to suit different roles (e.g., empathetic listener, technical expert, creative writer).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Accordion Item 2 -->
+        <div class="accordion-item">
+            <button class="accordion-header" data-image="Text-Based Outputs.png">
+                Text-Based Outputs
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <img src="https://raw.githubusercontent.com/kathrynmcgilvrayeles/Choosing-the-right-tool/main/Text-Based%20Outputs.png" alt="Text-Based Outputs" class="content-image">
+                <p>It can produce a large range of different types of texts.</p>
+                <ul>
+                    <li><strong>Reports & Summaries:</strong> Business reports, meeting summaries, research briefs, and executive summaries.</li>
+                    <li><strong>Transcripts:</strong> Can generate or clean up transcripts from meetings, interviews, or lectures (if provided with audio or notes).</li>
+                    <li><strong>Essays & Articles:</strong> Educational content, blog posts, opinion pieces, and technical documentation.</li>
+                    <li><strong>Scripts:</strong> For videos, podcasts, or presentations.</li>
+                    <li><strong>Prompt Gallery:</strong> Curated examples of effective prompts for different tasks (e.g., writing, coding, design).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Accordion Item 3 -->
+        <div class="accordion-item">
+            <button class="accordion-header" data-image="Visual Outputs.png">
+                Visual Outputs
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <img src="https://raw.githubusercontent.com/kathrynmcgilvrayeles/Choosing-the-right-tool/main/Visual%20Outputs.png" alt="Visual Outputs" class="content-image">
+                <ul>
+                    <li><strong>Image Generation:</strong> Using descriptive prompts, Gemini can create:
+                        <ul>
+                            <li>Concept art</li>
+                            <li>Educational illustrations</li>
+                            <li>Infographics</li>
+                            <li>Stylised visuals for presentations</li>
+                        </ul>
+                    </li>
+                    <li><strong>Data Visualisations:</strong> Graphs, charts, word clouds, and plots from uploaded datasets or described data.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Accordion Item 4 -->
+        <div class="accordion-item">
+            <button class="accordion-header" data-image="Code & Technical Tools.png">
+                Code & Technical Tools
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <img src="https://raw.githubusercontent.com/kathrynmcgilvrayeles/Choosing-the-right-tool/main/Code%20%26%20Technical%20Tools.png" alt="Code & Technical Tools" class="content-image">
+                <ul>
+                    <li><strong>Code Generation:</strong> For Python, HTML, JavaScript, and more.</li>
+                    <li><strong>Data Analysis:</strong> Can process spreadsheets, run statistical models, and visualise results.</li>
+                    <li><strong>Automation Scripts:</strong> For repetitive tasks or workflows.</li>
+                    <li><strong>File Creation & Modification:</strong> Generate or edit files like CSVs, PDFs, Markdown, etc.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Accordion Item 5 -->
+        <div class="accordion-item">
+            <button class="accordion-header" data-image="Audio & Video (Limited but Extendable).png">
+                Audio & Video (Limited but Extendable)
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <img src="https://raw.githubusercontent.com/kathrynmcgilvrayeles/Choosing-the-right-tool/main/Audio%20%26%20Video%20(Limited%20but%20Extendable).png" alt="Audio & Video" class="content-image">
+                <ul>
+                    <li><strong>Audio:</strong> Gemini can generate an AI voice as well as:
+                        <ul>
+                            <li>Write podcast scripts</li>
+                            <li>Create voiceover text</li>
+                            <li>Suggest tools for text-to-speech conversion</li>
+                        </ul>
+                    </li>
+                    <li><strong>Video:</strong> Gemini can:
+                        <ul>
+                            <li>Write video scripts</li>
+                            <li>Storyboard scenes</li>
+                            <li>Generate visual assets for use in video editing tools</li>
+                            <li>Generate AI videos in Google Vids (located in Google Drive)</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Accordion Item 6 -->
+        <div class="accordion-item">
+            <button class="accordion-header" data-image="Interactive Learning Tools.png">
+                Interactive Learning Tools
+                <span class="icon">+</span>
+            </button>
+            <div class="accordion-content">
+                <img src="https://raw.githubusercontent.com/kathrynmcgilvrayeles/Choosing-the-right-tool/main/Interactive%20Learning%20Tools.png" alt="Interactive Learning Tools" class="content-image">
+                <ul>
+                    <li><strong>Quizzes & Flashcards:</strong> Generate educational assessments.</li>
+                    <li><strong>Lesson Plans:</strong> Structured outlines for teaching topics.</li>
+                    <li><strong>Simulations & Scenarios:</strong> Role-play or decision-making exercises.</li>
+                    <li><strong>Interactive activities:</strong> Develops HTML Interactive Learning Activities.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const currentAccordionItem = this.parentNode;
+                    const content = currentAccordionItem.querySelector('.accordion-content');
+                    const icon = this.querySelector('.icon');
+
+                    // Close all other open accordions
+                    accordionHeaders.forEach(otherHeader => {
+                        const otherAccordionItem = otherHeader.parentNode;
+                        const otherContent = otherAccordionItem.querySelector('.accordion-content');
+                        const otherIcon = otherHeader.querySelector('.icon');
+
+                        if (otherHeader !== this && otherHeader.classList.contains('active')) {
+                            otherHeader.classList.remove('active');
+                            otherContent.classList.remove('open');
+                            otherIcon.textContent = '+';
+                        }
+                    });
+
+                    // Toggle the clicked accordion
+                    this.classList.toggle('active');
+                    content.classList.toggle('open');
+                    icon.textContent = content.classList.contains('open') ? 'x' : '+';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
